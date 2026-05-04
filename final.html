@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>最終問題</title>
+    <style>
+        body {
+            background: #ffffff;
+            font-family: "Yu Gothic", sans-serif;
+            text-align: center;
+            padding-top: 150px;
+            color: #333;
+        }
+
+        #answerBox {
+            font-size: 22px;
+            padding: 10px;
+            width: 260px;
+        }
+
+        #submitBtn {
+            font-size: 20px;
+            padding: 8px 20px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 26px;
+            color: #d00;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <input id="answerBox" type="text" placeholder="答えを入力">
+    <br>
+    <button id="submitBtn" onclick="checkAnswer()">送信</button>
+
+    <div id="result"></div>
+
+    <script>
+        function checkAnswer() {
+            const input = document.getElementById("answerBox").value.trim();
+
+            // 正解：フライパン、別解：パンツ
+            if (input === "フライパン" || input === "パンツ") {
+                window.location.href = "clear.html"; // クリアページへ
+            } else {
+                document.getElementById("result").textContent = "問題をしっかり読め！";
+            }
+        }
+    </script>
+
+</body>
+</html>

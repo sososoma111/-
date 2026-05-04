@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>第六問</title>
+    <style>
+        body {
+            background: #ffffff;
+            font-family: "Yu Gothic", sans-serif;
+            text-align: center;
+            padding-top: 60px;
+            color: #333;
+        }
+
+        #timer {
+            font-size: 26px;
+            color: #d00;
+            margin-bottom: 20px;
+        }
+
+        #count {
+            font-size: 48px;
+            margin: 30px 0;
+        }
+
+        /* 中央の -1 ボタン */
+        #minus1 {
+            padding: 15px 40px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* 隅の -10000 ボタン（気づきにくくする） */
+        #minus10000 {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 8px;
+    height: 8px;
+    background: #eee;  /* 画面と同化 */
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+}
+    </style>
+</head>
+<body>
+
+    <h2>第六問</h2>
+
+    <!-- 残り時間 -->
+    <div id="timer">残り時間：180秒</div>
+
+    <!-- カウンター -->
+    <div id="count">100000</div>
+
+    <!-- 中央の -1 ボタン -->
+    <button id="minus1" onclick="decrease(1)">−1</button>
+
+    <!-- 隅の -10000 ボタン -->
+    <button id="minus10000" onclick="decrease(10000)">−10000</button>
+
+    <script>
+        let timeLeft = 180;
+        let count = 100000;
+
+        // タイマー
+        const timer = setInterval(() => {
+            timeLeft--;
+            document.getElementById("timer").textContent = "残り時間：" + timeLeft + "秒";
+
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                window.location.href = "index.html"; // 時間切れ → 最初へ
+            }
+        }, 1000);
+
+        // カウント減少
+        function decrease(num) {
+            count -= num;
+            if (count < 0) count = 0;
+            document.getElementById("count").textContent = count;
+
+            // 0になったら最終問題へ
+            if (count === 0) {
+                clearInterval(timer);
+                window.location.href = "seventh.html";
+            }
+        }
+    </script>
+
+</body>
+</html>

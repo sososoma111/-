@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>謎解きサイト</title>
+    <style>
+        body {
+            background: #ffffff;
+            font-family: "Yu Gothic", sans-serif;
+            text-align: center;
+            padding: 80px 20px;
+            color: #333;
+        }
+
+        .message {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .message a {
+            color: #0077cc;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        .fake-button {
+            display: inline-block;
+            padding: 12px 30px;
+            font-size: 20px;
+            background: #e0e0e0;
+            color: #333;
+            border-radius: 6px;
+            text-decoration: none;
+            border: 2px solid #aaa;
+        }
+
+        .fake-button:hover {
+            background: #d5d5d5;
+        }
+
+        /* 違和感メッセージ */
+        #hint {
+            margin-top: 30px;
+            font-size: 18px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <p class="message">
+        これも謎解きだよ。取り敢えず、<a href="fake_wrong.html">スタート</a>を押したら始まるから。<br>
+        頑張ってね♪
+    </p>
+
+    <!-- 今度はこっちが正解ルート -->
+    <a href="final.html" class="fake-button">スタート</a>
+
+    <!-- プレイヤーに違和感を与える一言 -->
+    <div id="hint">……あれ？　こっちが違ったよね？</div>
+
+</body>
+</html>

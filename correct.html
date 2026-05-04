@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>第一問</title>
+    <style>
+        body {
+            background: #ffffff;
+            font-family: "Yu Gothic", sans-serif;
+            text-align: center;
+            padding-top: 50px;
+            color: #333;
+        }
+
+        .venn-container {
+            position: relative;
+            width: 300px;
+            height: 180px;
+            margin: 0 auto 40px auto;
+        }
+
+        .circle {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 3px solid #555;
+            background: rgba(0,0,0,0);
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            right: 0;
+        }
+
+.center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;   /* ← 小さくした */
+    line-height: 1.4;
+    width: 150px;      /* ← 幅も調整 */
+}
+
+
+        input[type="text"] {
+            padding: 10px;
+            font-size: 18px;
+            width: 250px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 18px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 25px;
+            font-size: 20px;
+            color: #d00;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="venn-container">
+        <div class="circle left"></div>
+        <div class="circle right"></div>
+
+        <div class="center-text">
+            九州地方にある<br>
+            Sから始まる県名
+        </div>
+    </div>
+
+    <input type="text" id="answer" placeholder="ここに答えを入力">
+    <button onclick="checkAnswer()">送信</button>
+
+    <div class="result" id="result"></div>
+
+    <script>
+        function checkAnswer() {
+            const input = document.getElementById("answer").value.trim();
+
+            if (input === "佐賀" || input === "佐賀県") {
+                window.location.href = "second.html"; 
+            } else {
+                document.getElementById("result").textContent = "違うよ";
+            }
+        }
+    </script>
+
+</body>
+</html>

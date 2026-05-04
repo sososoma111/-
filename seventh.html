@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>第七問</title>
+    <style>
+        body {
+            background: #ffffff;
+            font-family: "Yu Gothic", sans-serif;
+            text-align: center;
+            padding-top: 60px;
+            color: #333;
+        }
+
+        /* 右上の本物の制限時間 */
+        #realTimer {
+            position: fixed;
+            top: 10px;
+            right: 20px;
+            font-size: 26px;
+            color: #d00;
+        }
+
+        /* 万歩計っぽいフェイクカウンター */
+        #fakeCounter {
+            font-size: 60px;
+            margin-top: 40px;
+        }
+
+        #minus1 {
+            padding: 15px 40px;
+            font-size: 28px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        /* 右下のヒントボタン */
+        #hintButton {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            opacity: 0.5;
+            cursor: pointer;
+        }
+
+        #hintText {
+            margin-top: 25px;
+            font-size: 24px;
+            color: #d00;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>第七問</h2>
+
+    <!-- 本物の制限時間 -->
+    <div id="realTimer">残り時間：180秒</div>
+
+    <!-- フェイク万歩計（動かない） -->
+    <div id="fakeCounter">300</div>
+    <button id="minus1" onclick="pressButton()">−1</button>
+
+    <!-- ヒントボタン -->
+    <button id="hintButton" onclick="showHint()">ヒント</button>
+
+    <div id="hintText"></div>
+
+    <script>
+        let realTime = 180; // 本物の制限時間
+        let fakeCount = 300; // 表示だけのフェイク（減らない）
+
+        // 本物の制限時間を1秒ごとに減らす
+        const timer = setInterval(() => {
+            realTime--;
+            document.getElementById("realTimer").textContent = "残り時間：" + realTime + "秒";
+
+            if (realTime <= 0) {
+                clearInterval(timer);
+                window.location.href = "fake_index.html"; // 時間切れ → 最初へ
+            }
+        }, 1000);
+
+        // ボタンを押すと「本物の制限時間」が減る
+        function pressButton() {
+            realTime--;
+            if (realTime < 0) realTime = 0;
+
+            // 表示更新
+            document.getElementById("realTimer").textContent = "残り時間：" + realTime + "秒";
+
+            // フェイク万歩計は動かない（あえて何もしない）
+
+            // ここで realTime が 0 になったら次のギミックへ進む（後で追加）
+        }
+
+        // ヒントボタン
+        function showHint() {
+            document.getElementById("hintText").textContent = "どうしようもないね☆";
+        }
+    </script>
+
+</body>
+</html>

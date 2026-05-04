@@ -1,0 +1,10 @@
+.message a {
+    color: inherit;       /* 親と同じ色にする */
+    text-decoration: none; /* 下線を消す */
+    font-weight: normal;   /* 太字もやめる */
+}
+
+.message a:hover {
+    color: inherit;        /* ホバーしても変化なし */
+    text-decoration: none;
+}

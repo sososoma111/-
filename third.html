@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>第三問</title>
+    <style>
+        body {
+            background: #ffffff;
+            font-family: "Yu Gothic", sans-serif;
+            text-align: center;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .image-box img {
+            width: 80%;
+            max-width: 500px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .counter {
+            font-size: 40px;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 20px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 25px;
+            font-size: 22px;
+            color: #d00;
+        }
+
+        .hint {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>第三問<br>ボタンを押して正しい数にして確定せよ</h2>
+
+    <!-- 画像を上に表示 -->
+    <div class="image-box">
+        <img src="third.jpg" alt="問題画像">
+    </div>
+
+    <!-- カウンター表示 -->
+    <div class="counter" id="count">0</div>
+
+    <!-- ボタン類 -->
+    <button onclick="addCount(1)">＋1</button>
+    <button onclick="addCount(10)">＋10</button>
+    <button onclick="checkAnswer()">確定</button>
+    <button onclick="showHint()">ヒント</button>
+
+    <div class="result" id="result"></div>
+    <div class="hint" id="hint"></div>
+
+    <script>
+        let count = 0;
+        const correctNumber = 2217; // ← 正解
+
+        function addCount(num) {
+            count += num;
+            document.getElementById("count").textContent = count;
+        }
+
+        function checkAnswer() {
+            if (count === correctNumber) {
+                window.location.href = "fourth.html"; // ← 次のページ名
+            } else {
+                document.getElementById("result").textContent = "もう一回頑張れ";
+            }
+        }
+
+        function showHint() {
+            document.getElementById("hint").textContent =
+                "上の山は黄金山。標高、覚えてる？";
+        }
+    </script>
+
+</body>
+</html>
